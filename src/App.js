@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useRef } from "react";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import QuotesSection from "./components/QuotesSection";
+import ContactSection from "./components/ContactSection";
+import Footer from "./components/Footer";
+import styles from "./styles/styles";
 
-function App() {
+const App = () => {
+  const contactRef = useRef(null);
+
+  const scrollToContact = () => {
+    contactRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={styles.app}>
+      <Header />
+      <Hero onContactClick={scrollToContact} />
+      <QuotesSection />
+      <ContactSection ref={contactRef} />
+      <Footer />
     </div>
   );
-}
+};
 
 export default App;
